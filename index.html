@@ -898,6 +898,33 @@
             body { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
             .toast-stack { bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
         }
+
+        /* ===== PORTADA Y TARJETAS (movil) ===== */
+        .card-bid-btn { background: var(--coin); color: #12101a; font-size: .68rem; font-weight: 800; padding: 6px 12px; border-radius: 8px; }
+        .card-footer { align-items: center; gap: 6px; }
+        @media (max-width: 680px) {
+            .hero-banner { grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 10px 0 8px; margin-bottom: 8px; }
+            .logo { font-size: .92rem; }
+            .hbtn { min-width: 32px; padding: 0 6px; }
+            .hbtn-rw .chev { display: none; }
+            .user-stats { padding: 0 8px; }
+            .user-saldo { font-size: .8rem; }
+            .btn-login { padding: 0 9px; }
+            .header-row { gap: 4px; }
+            .hero-text p, .badge-trend, .drop-s { display: none; }
+            .hero-text h2 { font-size: 1.05rem; line-height: 1.1; max-width: none; margin: 0; }
+            .drop-box { width: auto; min-width: 0; padding: 8px 12px; text-align: center; border-radius: 12px; }
+            .drop-k { font-size: .5rem; margin-bottom: 2px; }
+            .drop-t { font-size: 1.3rem; }
+            .card-title { margin-bottom: 8px; }
+            .card-footer { padding-top: 8px; }
+            .card-bid-btn { padding: 5px 9px; font-size: .62rem; }
+            #cookieBanner { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
+            #cookieBanner p { font-size: .72rem; line-height: 1.4; min-width: 0; flex: 1 1 100%; }
+            #cookieBanner .cb-inner { gap: 8px; }
+            #cookieBanner .cb-btns { flex: 1 1 100%; flex-wrap: nowrap; }
+            #cookieBanner .cb-btns button { flex: 1; padding: 9px 8px; font-size: .8rem; }
+        }
         html, body { max-width: 100%; overflow-x: hidden; }
         .header-row { max-width: 100%; }
         .header-right { max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
@@ -1994,9 +2021,10 @@ function crearTarjetaSubasta(p) {
         : `<div class="card-timer" data-timer="${p.id}">⏳ ...</div>`;
     card.innerHTML = `<div class="card-image">${renderizarImagenProducto(p.image_url)}${marca}${chip}</div>` +
         `<div class="card-content"><div class="card-category">${p.category || ''}</div>` +
-        `<div class="card-title">${esc(p.title || '')}</div>` +
+        `<div class="card-title">${esc((p.title || '').replace(/\s*\[[^\]]*\]\s*$/, ''))}</div>` +
         `<div class="card-footer"><div><div class="bid-label-sm">Puja actual</div>` +
-        `<div class="bid-amount-sm">${(p.current_price || 0).toLocaleString('es-ES')} €</div></div></div></div>`;
+        `<div class="bid-amount-sm">${(p.current_price || 0).toLocaleString('es-ES')} €</div></div>` +
+        (cerrada ? '' : '<span class="card-bid-btn">Pujar</span>') + `</div></div>`;
     return card;
 }
 
